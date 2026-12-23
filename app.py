@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 import uvicorn
+from pycloudflared import try_cloudflare
 
 import files
 
@@ -102,5 +103,10 @@ def decompress_file(data: dict):
     files.decompress_file(file_path, output_path)
     return {"message": f"The file {file_path} has been decompressed to {output_path}."}, 200
 
+
 if __name__ == "__main__":
+    
+    url = try_cloudflare(port=8000)
+
+    print("Public URL:", url)
     uvicorn.run(app, host="127.0.0.1", port=8000)
